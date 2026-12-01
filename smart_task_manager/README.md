@@ -79,5 +79,8 @@ git branch -M main
 git remote add origin https://github.com/ShrutikaK05/smart-task-manager.git
 git push -u origin main
 ```
+## Application Preview
+
+![Smart Task Manager Dashboard](screenshots/dashboard.png)
 
 This is a local-development Flask application. Before public production deployment, configure a production WSGI server, secure configuration, CSRF protection and any required authentication.
