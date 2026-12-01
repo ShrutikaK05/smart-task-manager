@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b1020">
+  <title>TaskFlow | Shrutika's Workspace</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#dashboard"><span class="brand-mark">T</span><span>taskflow<span class="brand-dot">.</span></span></a>
+    <div class="workspace-label">PERSONAL WORKSPACE</div>
+    <nav class="side-nav" aria-label="Main navigation">
+      <a class="nav-link active" href="#dashboard" data-view="dashboard"><span class="nav-icon">▦</span>Dashboard</a>
+      <a class="nav-link" href="#tasks" data-view="tasks"><span class="nav-icon">☷</span>My Tasks</a>
+      <a class="nav-link" href="#profile" data-view="profile"><span class="nav-icon">◉</span>My Profile</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <div class="side-caption">WORKSPACE</div>
+    <div class="mini-profile">
+      <div class="avatar avatar-small">SK</div>
+      <div class="mini-profile-copy"><strong>Shrutika Khedekar</strong><span>Workspace owner</span></div>
+      <span class="online-dot"></span>
+    </div>
+    <div class="sidebar-bottom">
+      <div class="tip-card"><span class="tip-spark">✦</span><strong>Make today count.</strong><p>Small steps add up to meaningful progress.</p></div>
+      <div class="sidebar-foot">TASKFLOW <span>•</span> PERSONAL TASK MANAGER</div>
+    </div>
+  </aside>
+
+  <main class="main-content" id="dashboard">
+    <header class="topbar">
+      <button class="mobile-menu" id="mobileMenu" aria-label="Toggle menu">☰</button>
+      <div><div class="eyebrow">YOUR PERSONAL WORKSPACE</div><div class="topbar-title">Good to see you, Shrutika <span class="wave">✦</span></div></div>
+      <div class="topbar-actions">
+        <span class="date-chip"><span class="live-dot"></span>{{ today }}</span>
+        <button class="profile-button" id="profileShortcut" title="Open profile"><span class="avatar">SK</span></button>
+      </div>
+    </header>
+
+    <section class="hero-row">
+      <div><div class="eyebrow aqua">PLAN BETTER. DO MORE.</div><h1>Make room for<br><span>great work.</span></h1><p class="hero-copy">A little structure goes a long way. Keep your priorities clear and your momentum moving.</p></div>
+      <div class="hero-note"><span class="note-icon">✦</span><div><strong>One task at a time</strong><small>Progress over perfection</small></div></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Task summary">
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">COMPLETED TASKS</span><span class="stat-icon teal">✓</span></div><div class="stat-number" id="completedCount">0</div><div class="stat-foot"><span class="tiny-dot teal-bg"></span>Look at you go</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">IN PROGRESS</span><span class="stat-icon blue">◷</span></div><div class="stat-number" id="progressCount">0</div><div class="stat-foot"><span class="tiny-dot blue-bg"></span>Keep the momentum</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">PENDING TASKS</span><span class="stat-icon amber">○</span></div><div class="stat-number" id="pendingCount">0</div><div class="stat-foot"><span class="tiny-dot amber-bg"></span>Ready when you are</div></article>
+      <article class="stat-card"><div class="stat-top"><span class="stat-label">TOTAL TASKS</span><span class="stat-icon violet">▤</span></div><div class="stat-number" id="totalCount">0</div><div class="stat-foot"><span class="tiny-dot violet-bg"></span>All plans in one place</div></article>
+    </section>
+
+    <section class="dashboard-grid">
+      <article class="panel chart-panel">
+        <div class="panel-heading"><div><div class="eyebrow">AT A GLANCE</div><h2>Task statistics</h2></div><span class="panel-menu">•••</span></div>
+        <div class="chart-content">
+          <div class="donut-wrap"><div class="donut" id="taskDonut"><div class="donut-hole"><strong id="donutTotal">0</strong><span>TASKS</span></div></div></div>
+          <div class="chart-legend">
+            <div><i class="legend-dot inprogress"></i><span>In progress</span><b id="legendProgress">0</b></div>
+            <div><i class="legend-dot completed"></i><span>Completed</span><b id="legendCompleted">0</b></div>
+            <div><i class="legend-dot pending"></i><span>Pending</span><b id="legendPending">0</b></div>
+          </div>
+        </div>
+      </article>
+
+      <article class="panel schedule-panel">
+        <div class="panel-heading schedule-heading"><div><div class="eyebrow">STAY ON TRACK</div><h2>Your schedule</h2></div><div class="schedule-tabs"><button class="schedule-tab active" data-schedule="today">Today</button><button class="schedule-tab" data-schedule="upcoming">Upcoming</button><button class="schedule-tab" data-schedule="overdue">Overdue</button></div></div>
+        <div id="scheduleList" class="schedule-list"><div class="empty-state">Your schedule will appear here.</div></div>
+      </article>
+    </section>
+
+    <section class="panel tasks-panel" id="tasks">
+      <div class="panel-heading tasks-heading"><div><div class="eyebrow">YOUR WORKSPACE</div><h2>My tasks <span class="task-count" id="taskCountLabel">0 tasks</span></h2></div><button class="primary-button" id="openTaskForm"><span>＋</span> Add new task</button></div>
+      <div class="task-toolbar">
+        <div class="filter-pills"><button class="filter-pill active" data-filter="All">All tasks</button><button class="filter-pill" data-filter="Pending">Pending</button><button class="filter-pill" data-filter="In Progress">In progress</button><button class="filter-pill" data-filter="Completed">Completed</button></div>
+        <label class="search-box"><span>⌕</span><input type="search" id="searchInput" placeholder="Search tasks..." aria-label="Search tasks"></label>
+      </div>
+      <div class="table-wrap">
+        <table><thead><tr><th>TASK NAME</th><th>DUE DATE</th><th>PRIORITY</th><th>ASSIGNEE</th><th>STATUS</th><th></th></tr></thead><tbody id="taskTableBody"><tr><td colspan="6" class="empty-cell">Loading your tasks...</td></tr></tbody></table>
+      </div>
+    </section>
+
+    <section class="profile-section panel" id="profile">
+      <div class="profile-cover"><div class="profile-avatar-large">SK</div><div class="profile-cover-copy"><div class="eyebrow">WORKSPACE PROFILE</div><h2>Shrutika Khedekar</h2><p>IT Graduate · Mumbai, India</p></div><span class="profile-status"><i></i> Personal workspace</span></div>
+      <div class="profile-details">
+        <div class="profile-about"><div class="eyebrow">ABOUT ME</div><p>Motivated IT graduate interested in Python development, data analysis and modern web technologies. I enjoy building practical applications and continuously learning new skills.</p><div class="profile-links"><a href="https://github.com/ShrutikaK05" target="_blank" rel="noreferrer">GitHub ↗</a><a href="https://www.linkedin.com/in/shrutika-k-0aa51b228/" target="_blank" rel="noreferrer">LinkedIn ↗</a></div></div>
+        <div class="profile-facts"><div><span>EDUCATION</span><strong>B.Sc. Information Technology</strong><small>2026</small></div><div><span>LOCATION</span><strong>Mumbai, India</strong></div></div>
+        <div class="profile-skills"><div class="eyebrow">SKILLS & TECHNOLOGIES</div><div class="skill-tags"><span>Python</span><span>Flask</span><span>SQL</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Excel</span><span>Power BI</span><span>GitHub</span></div></div>
+      </div>
+    </section>
+
+    <footer class="footer"><span>© 2026 TaskFlow · Built with Flask</span><span>Designed for focus, built for progress.</span></footer>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="taskModal" aria-hidden="true">
+  <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-heading"><div><div class="eyebrow">TASK DETAILS</div><h2 id="modalTitle">Create a task</h2></div><button class="icon-button" id="closeTaskForm" aria-label="Close">×</button></div>
+    <form id="taskForm">
+      <input type="hidden" id="taskId">
+      <label>Task name<input id="taskTitle" maxlength="120" placeholder="e.g. Finish portfolio website" required></label>
+      <label>Description<textarea id="taskDescription" rows="3" placeholder="Add a little context (optional)"></textarea></label>
+      <div class="form-row"><label>Priority<select id="taskPriority"><option>Low</option><option selected>Medium</option><option>High</option></select></label><label>Status<select id="taskStatus"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label></div>
+      <div class="form-row"><label>Due date<input id="taskDueDate" type="date"></label><label>Assignee<input id="taskAssignee" value="Shrutika Khedekar"></label></div>
+      <div class="modal-actions"><button type="button" class="secondary-button" id="cancelTaskForm">Cancel</button><button type="submit" class="primary-button" id="saveTaskButton">Save task</button></div>
+      <p class="form-message" id="formMessage" role="status"></p>
+    </form>
+  </section>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
